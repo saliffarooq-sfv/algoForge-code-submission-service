@@ -24,4 +24,49 @@ async function submitProblem(this: FastifyInstance, request: FastifyRequest, rep
     });
 }
 
-export { submitProblem, pingRequest };
+async function getSubmission(
+    this: FastifyInstance,
+    request: FastifyRequest<{ Params: { id: string } }>,
+    reply: FastifyReply
+) {
+    const submission = await this.submissionService.getSubmissionById(request.params.id);
+    if (!submission) {
+        return reply.status(404).send({
+            error: { message: 'Submission not found' },
+            success: false,
+            message: 'Submission not found',
+            data: null,
+        });
+    }
+    return reply.status(200).send({
+        error: {},
+        success: true,
+        message: 'Submission fetched successfully',
+        data: submission,
+    });
+}
+
+async function listSubmissions(
+    this: FastifyInstance,
+    request: FastifyRequest<{ Querystring: { problemId?: string } }>,
+    reply: FastifyReply
+) {
+    const { problemId } = request.query;
+    if (!problemId) {
+        return reply.status(400).send({
+            error: { message: 'problemId query param is required' },
+            success: false,
+            message: 'problemId query param is required',
+            data: [],
+        });
+    }
+    const list = await this.submissionService.getSubmissionsByProblem(problemId);
+    return reply.status(200).send({
+        error: {},
+        success: true,
+        message: 'Submissions fetched successfully',
+        data: list,
+    });
+}
+
+export { submitProblem, getSubmission, listSubmissions, pingRequest };

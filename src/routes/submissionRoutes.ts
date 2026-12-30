@@ -1,9 +1,11 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
-import { submitProblem } from "../controllers/submissionCotroller";
+import { getSubmission, listSubmissions, submitProblem } from "../controllers/submissionCotroller";
 
 
 async function submissonRoutes(fastify: FastifyInstance, _options: FastifyPluginOptions) {
-    fastify.post('/', submitProblem)
+    fastify.post('/', submitProblem);
+    fastify.get('/', listSubmissions);
+    fastify.get('/:id', getSubmission);
 }
 
 

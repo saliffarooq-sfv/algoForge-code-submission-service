@@ -12,7 +12,13 @@ class SubmissonRepo {
         return response;
     }
 
+    async getSubmissionById(id: string) {
+        return this.submissionModel.findById(id);
+    }
 
+    async getSubmissionsByProblem(problemId: string) {
+        return this.submissionModel.find({ problemId }).sort({ _id: -1 });
+    }
 }
 
 export default SubmissonRepo;

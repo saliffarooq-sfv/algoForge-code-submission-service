@@ -19,7 +19,15 @@ class submissionService {
             ...submission,
             submissionId: createdSubmission._id.toString(),
         });
-        return { queueResponse: response, submission };
+        return { queueResponse: response, submission: createdSubmission };
+    }
+
+    async getSubmissionById(id: string) {
+        return this.submissonRepository.getSubmissionById(id);
+    }
+
+    async getSubmissionsByProblem(problemId: string) {
+        return this.submissonRepository.getSubmissionsByProblem(problemId);
     }
 }
 
